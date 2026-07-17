@@ -1,3 +1,6 @@
+This is for the future website developer, in case we want to do the institution model and adopt thjis to their style, etc. 
+
+
 # Vic Research Hub — Job Board
 
 Single-page site listing VRH/VAIH two-week trainee postings.
