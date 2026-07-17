@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vic Research Hub — Trainee Postings</title>
+<meta name="description" content="Two-week research trainee appointments at Victoria College, University of Toronto.">
+<style>
+  :root {
+    --vic-red: #8a1538;
+    --vic-red-dark: #6b0f2a;
+    --vic-gold: #c9a227;
+    --ink: #22222a;
+    --muted: #5f5f6e;
+    --bg: #faf8f5;
+    --card: #ffffff;
+    --border: #e6e1d8;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  header {
+    background: linear-gradient(135deg, var(--vic-red-dark), var(--vic-red));
+    color: #fff;
+    padding: 3.5rem 1.5rem 3rem;
+    text-align: center;
+  }
+  header h1 { font-size: 2.4rem; font-weight: normal; letter-spacing: 0.5px; }
+  header .subtitle { font-size: 1.1rem; opacity: 0.9; margin-top: 0.5rem; font-style: italic; }
+  header .gold-rule {
+    width: 80px; height: 3px; background: var(--vic-gold);
+    margin: 1.2rem auto 0; border-radius: 2px;
+  }
+  .intro {
+    max-width: 780px; margin: 2.5rem auto 0; padding: 0 1.5rem;
+    color: var(--muted); font-size: 1.02rem; text-align: center;
+  }
+  .filters {
+    max-width: 1000px; margin: 2rem auto 0; padding: 0 1.5rem;
+    display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+  }
+  .filters button {
+    border: 1px solid var(--border); background: var(--card); color: var(--muted);
+    padding: 0.45rem 1rem; border-radius: 999px; cursor: pointer; font-size: 0.85rem;
+    transition: all 0.15s;
+  }
+  .filters button:hover { border-color: var(--vic-red); color: var(--vic-red); }
+  .filters button.active { background: var(--vic-red); border-color: var(--vic-red); color: #fff; }
+  main {
+    max-width: 1000px; margin: 1.5rem auto 4rem; padding: 0 1.5rem;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.25rem; align-items: start;
+  }
+  .section-label {
+    grid-column: 1 / -1; margin-top: 1rem;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--vic-red); border-bottom: 1px solid var(--border); padding-bottom: 0.4rem;
+  }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 1.5rem; display: flex; flex-direction: column; gap: 0.8rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04); transition: box-shadow 0.2s;
+  }
+  .card:hover { box-shadow: 0 4px 14px rgba(0,0,0,0.08); }
+  .badges { display: flex; flex-wrap: wrap; gap: 0.4rem; font-family: 'Helvetica Neue', Arial, sans-serif; }
+  .badge {
+    font-size: 0.72rem; padding: 0.2rem 0.6rem; border-radius: 999px;
+    letter-spacing: 0.3px;
+  }
+  .badge.discipline { background: #f3ede1; color: #7a6520; }
+  .badge.beginner { background: #e7f2e7; color: #2f6b2f; }
+  .badge.intermediate { background: #e8eef8; color: #2c5282; }
+  .badge.advanced { background: #f8e8e8; color: #9b2c2c; }
+  .card h2 { font-size: 1.2rem; font-weight: normal; line-height: 1.35; color: var(--vic-red-dark); }
+  .card .summary { font-size: 0.94rem; color: var(--muted); }
+  .details { display: none; border-top: 1px dashed var(--border); padding-top: 0.8rem; font-size: 0.9rem; }
+  .card.open .details { display: block; }
+  .details dt {
+    font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 0.72rem;
+    text-transform: uppercase; letter-spacing: 1px; color: var(--vic-gold); margin-top: 0.7rem;
+  }
+  .details dt:first-child { margin-top: 0; }
+  .details dd { color: var(--ink); }
+  .actions { display: flex; gap: 0.6rem; margin-top: auto; padding-top: 0.5rem; font-family: 'Helvetica Neue', Arial, sans-serif; }
+  .btn {
+    flex: 1; text-align: center; padding: 0.55rem 0.8rem; border-radius: 6px;
+    font-size: 0.88rem; cursor: pointer; text-decoration: none; border: none;
+    transition: background 0.15s;
+  }
+  .btn-apply { background: var(--vic-red); color: #fff; }
+  .btn-apply:hover { background: var(--vic-red-dark); }
+  .btn-info { background: transparent; color: var(--vic-red); border: 1px solid var(--vic-red); }
+  .btn-info:hover { background: #f7eef1; }
+  footer {
+    background: var(--ink); color: #bdbdc7; text-align: center;
+    padding: 2rem 1.5rem; font-size: 0.85rem;
+  }
+  footer a { color: var(--vic-gold); }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Vic Research Hub</h1>
+  <p class="subtitle">Two-Week Research Trainee Appointments · Victoria College, University of Toronto</p>
+  <div class="gold-rule"></div>
+</header>
+
+<p class="intro">
+  Each posting is a two-week appointment with a supervising professor, a defined deliverable,
+  and named credit for the trainee. Every match is confirmed with a one-page trainee contract
+  and closes with the deliverable and a letter from the supervisor. Appointments are unpaid;
+  course-credit pathways apply where your program allows.
+</p>
+
+<div class="filters" id="filters">
+  <button class="active" data-filter="all">All postings</button>
+  <button data-filter="beginner">Beginner</button>
+  <button data-filter="intermediate">Intermediate</button>
+  <button data-filter="advanced">Advanced</button>
+  <button data-filter="vaih">Vic AI Hub</button>
+</div>
+
+<main id="jobs"></main>
+
+<footer>
+  <p>Vic Research Hub · Victoria College, University of Toronto</p>
+  <p>Questions? Contact the VRH coordinator.</p>
+</footer>
+
+<script>
+// ============================================================
+// TO EDIT POSTINGS: change the entries below. To add a job,
+// copy one block { ... }, and edit its fields.
+// To change the application form, edit APPLY_FORM_URL.
+// ============================================================
+const APPLY_FORM_URL = "https://forms.gle/REPLACE-WITH-YOUR-FORM-ID";
+
+const JOBS = [
+  {
+    title: "Clean and document a classroom survey dataset",
+    discipline: "Economics",
+    level: "Beginner",
+    hub: "vrh",
+    summary: "Make two terms of classroom survey data analysis-ready: clean the raw exports, reconcile the two waves, flag inconsistent responses, and write a short codebook so any future RA can pick the data up cold. The supervisor will walk through the first file with you.",
+    time: "Two weeks (e.g., October 5–16), roughly 6–8 hours per week",
+    supervision: "Two 30-minute meetings per week with the supervising professor",
+    deliverable: "A cleaned, documented dataset and a two-page codebook, credited to the trainee by name",
+    who: "Any student comfortable with a spreadsheet; experience with R, Stata, or Python is a plus but not required"
+  },
+  {
+    title: "Code open-ended survey responses",
+    discipline: "Psychology / Education",
+    level: "Beginner",
+    hub: "vrh",
+    summary: "Roughly 60 open-ended survey responses on how undergraduates form a research identity await thematic coding. Read all responses, propose a coding scheme with the supervisor, apply it, and note where it breaks down. Your coding decisions will directly shape how the results section reports student voices.",
+    time: "Two weeks, flexible within the fall term; roughly 5–6 hours per week",
+    supervision: "One 45-minute meeting per week, plus written feedback on the draft scheme",
+    deliverable: "A coding scheme, the coded responses, and a one-page memo on themes",
+    who: "Students who like close reading; no methods training assumed"
+  },
+  {
+    title: "Scout and document public datasets",
+    discipline: "Economics / Political Science",
+    level: "Beginner",
+    hub: "vrh",
+    summary: "Before a new project on post-secondary access begins, find out what data already exist. Search public sources (Statistics Canada, provincial open-data portals, education surveys), assess coverage, access conditions, and variables, and recommend the two best options. Your recommendation decides which dataset the project uses.",
+    time: "Two weeks (e.g., September 21 – October 2), roughly 6 hours per week",
+    supervision: "One 45-minute meeting per week, plus quick e-mail turnaround on candidate sources",
+    deliverable: "A data inventory memo: sources found, contents, access, and a ranked recommendation",
+    who: "Students curious about where data come from; no coding required"
+  },
+  {
+    title: "Replicate and stress-test a regression table",
+    discipline: "Economics",
+    level: "Intermediate",
+    hub: "vrh",
+    summary: "A working paper has one core regression table, and the supervisor wants it independently replicated before submission. Re-run the baseline specifications from provided data and code, then test whether results hold under two alternative specifications. Any discrepancy you find goes straight into the paper's revision.",
+    time: "Two weeks, flexible within the term; roughly 7–8 hours per week",
+    supervision: "Two 30-minute meetings per week with the supervising professor",
+    deliverable: "A replication of the core table plus a short robustness appendix, credited in the paper's acknowledgements",
+    who: "Students who want to see how empirical papers hold up under scrutiny. Requires one introductory econometrics or statistics course; working knowledge of R or Stata"
+  },
+  {
+    title: "Turn survey results into publication-ready figures",
+    discipline: "Any data-driven discipline",
+    level: "Beginner",
+    hub: "vrh",
+    summary: "A completed survey project has its numbers but not its pictures. Design and produce four to five figures for a paper and a seminar deck: choose chart types, label for a general audience, and iterate with the supervisor on drafts. The figures ship with the paper, with you credited.",
+    time: "Two weeks (e.g., November 16–27), roughly 5–6 hours per week",
+    supervision: "Two 30-minute feedback meetings per week",
+    deliverable: "Four to five final figures with the scripts that generate them, credited to the trainee",
+    who: "Students with an eye for design. Beginner to intermediate: basic charting in R, Python, or Excel"
+  },
+  {
+    title: "Build night-light data for Toronto from satellite imagery",
+    discipline: "Economics / Geography / Urban Studies",
+    level: "Intermediate",
+    hub: "vrh",
+    summary: "No one has built a clean, ward-level night-light panel for Toronto. Download monthly VIIRS night-light rasters (NASA/NOAA, free), clip them to Toronto's boundaries, aggregate to the city's 25 wards, and merge with the City's open traffic-volume data. The output: a documented dataset others can build on, and a map of where the city glows.",
+    time: "Two weeks (e.g., October 13–24), roughly 8 hours per week",
+    supervision: "Two 45-minute meetings per week; starter code for reading rasters is provided",
+    deliverable: "A ward-by-month dataset of night-light intensity merged with traffic volumes, the scripts that build it, and one map figure, credited to the trainee",
+    who: "Students excited by maps and messy real-world data. Comfortable in Python (pandas); geospatial libraries (rasterio, geopandas) taught on the job"
+  },
+  {
+    title: "Predict AI exposure across job categories with machine learning",
+    discipline: "Economics / Computer Science",
+    level: "Advanced",
+    hub: "vrh",
+    summary: "Which occupations are most exposed to AI? Starting from O*NET task descriptions for ~900 occupations and published AI-usage measures, build features from job task text, train a supervised model to predict AI usage intensity, and map predictions onto Canadian occupation codes (NOC) to say something about the Toronto labour market. Model choice is part of the project.",
+    time: "Two weeks (e.g., November 9–20), roughly 10 hours per week",
+    supervision: "Two 1-hour meetings per week with the supervising professor",
+    deliverable: "A trained and validated model, a ranked table of Canadian occupations by predicted AI exposure, and a two-page memo on which features drive predictions, presented at a VRH seminar",
+    who: "Upper-year students looking for a portfolio-grade applied ML project. Requires solid Python (scikit-learn or similar), a course in ML or econometrics, and comfort processing text data"
+  },
+  {
+    title: "Build an annotated bibliography for a book chapter",
+    discipline: "English / Literature",
+    level: "Beginner",
+    hub: "vrh",
+    summary: "A faculty member drafting a chapter on Canadian modernism needs the secondary literature mapped. Locate 20–25 sources through the library, write two- to three-sentence annotations on each, and flag the five the supervisor most needs to engage with. The result is an argument about the field, not just a list.",
+    time: "Two weeks (e.g., November 2–13), roughly 6 hours per week",
+    supervision: "Two meetings per week in week one, one in week two",
+    deliverable: "An annotated bibliography with a short cover note ranking the five essential sources",
+    who: "Students in any humanities program; strong library instincts welcome"
+  },
+  {
+    title: "Catalogue a small archival collection",
+    discipline: "History",
+    level: "Beginner",
+    hub: "vrh",
+    summary: "A donated collection of roughly 100 letters and photographs needs a finding aid before it can be used in research. Inventory the items, date and describe each, and draft the finding aid to an established template. Training on handling and description conventions is provided in the first session.",
+    time: "Two weeks, scheduled around your timetable; roughly 8 hours per week",
+    supervision: "First session supervised in person; then two check-ins per week",
+    deliverable: "A complete draft finding aid, credited to the trainee",
+    who: "Careful, detail-oriented students; no archival experience required"
+  },
+  {
+    title: "Evaluate AI tools for literature review",
+    discipline: "Vic AI Hub",
+    level: "Beginner",
+    hub: "vaih",
+    summary: "How well do current AI tools handle a real literature-review task? Run three tools through the same structured exercise (finding, summarizing, and checking sources on a set topic), log errors and fabricated citations, and write up what students can and cannot safely delegate. The findings feed directly into the College's guidance for students.",
+    time: "Two weeks (e.g., October 19–30), roughly 6 hours per week",
+    supervision: "One 45-minute meeting per week with the supervising professor",
+    deliverable: "A comparison memo with an error log, presented in five minutes at a VRH seminar",
+    who: "Any student who uses AI tools and is willing to document their failures honestly"
+  },
+  {
+    title: "Draft an AI-use starter guide for first-year students",
+    discipline: "Vic AI Hub",
+    level: "Beginner",
+    hub: "vaih",
+    summary: "First-year students get conflicting messages about AI in coursework. Working from the College's policies and the supervisor's notes, draft a plain-language one-pager: what is allowed, what is not, and how to use AI tools to learn rather than to shortcut. The supervisor will edit with you across two drafts.",
+    time: "Two weeks, flexible; roughly 5 hours per week",
+    supervision: "Two 30-minute meetings per week, written feedback between drafts",
+    deliverable: "A one-page guide ready for review by the Principal's office, credited to the trainee",
+    who: "Clear writers in any program; first- and second-year students encouraged"
+  }
+];
+
+// ---------- rendering (no need to edit below) ----------
+const main = document.getElementById('jobs');
+
+function render(filter) {
+  main.innerHTML = '';
+  let vaihLabelAdded = false, vrhLabelAdded = false;
+  JOBS.forEach(job => {
+    const levelKey = job.level.toLowerCase();
+    if (filter !== 'all') {
+      if (filter === 'vaih' ? job.hub !== 'vaih' : levelKey !== filter) return;
+    }
+    if (filter === 'all' && !vrhLabelAdded && job.hub === 'vrh') {
+      main.insertAdjacentHTML('beforeend', '<div class="section-label">Vic Research Hub postings</div>');
+      vrhLabelAdded = true;
+    }
+    if (filter === 'all' && !vaihLabelAdded && job.hub === 'vaih') {
+      main.insertAdjacentHTML('beforeend', '<div class="section-label">Vic AI Hub postings</div>');
+      vaihLabelAdded = true;
+    }
+    const card = document.createElement('article');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="badges">
+        <span class="badge discipline">${job.discipline}</span>
+        <span class="badge ${levelKey}">${job.level}</span>
+      </div>
+      <h2>${job.title}</h2>
+      <p class="summary">${job.summary}</p>
+      <dl class="details">
+        <dt>Time window</dt><dd>${job.time}</dd>
+        <dt>Supervision commitment</dt><dd>${job.supervision}</dd>
+        <dt>Expected deliverable</dt><dd>${job.deliverable}</dd>
+        <dt>Who should apply</dt><dd>${job.who}</dd>
+      </dl>
+      <div class="actions">
+        <a class="btn btn-apply" href="${APPLY_FORM_URL}" target="_blank" rel="noopener">Apply</a>
+        <button class="btn btn-info">More info</button>
+      </div>`;
+    card.querySelector('.btn-info').addEventListener('click', () => {
+      card.classList.toggle('open');
+      card.querySelector('.btn-info').textContent = card.classList.contains('open') ? 'Less info' : 'More info';
+    });
+    main.appendChild(card);
+  });
+}
+
+document.getElementById('filters').addEventListener('click', e => {
+  if (e.target.tagName !== 'BUTTON') return;
+  document.querySelectorAll('#filters button').forEach(b => b.classList.remove('active'));
+  e.target.classList.add('active');
+  render(e.target.dataset.filter);
+});
+
+render('all');
+</script>
+</body>
+</html>
